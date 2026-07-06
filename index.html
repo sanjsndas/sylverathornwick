@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Canopy & Compass · Modern Gardening Authority</title>
+  <!-- Font & minimal icons (self-hosted feel) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #f7f3ed; /* warm, natural off-white */
+      color: #1f2e2a;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.7;
+      padding: 0 1.5rem;
+    }
+    .site-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: #fffcf9;
+      box-shadow: 0 0 40px rgba(0,0,0,0.02);
+    }
+    /* unique typography system */
+    h1, h2, h3, h4, .site-title {
+      font-family: 'Merriweather', Georgia, serif;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+    h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); margin-bottom: 0.6rem; }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 2.2rem 0 1rem; border-left: 6px solid #6b8c7c; padding-left: 1.2rem; }
+    h3 { font-size: 1.4rem; margin: 1.8rem 0 0.8rem; font-weight: 600; }
+    p { margin-bottom: 1.2rem; font-weight: 350; max-width: 70ch; }
+    a { color: #3b5e4e; text-decoration: none; border-bottom: 1px dotted #c0cfc4; transition: 0.2s; }
+    a:hover { color: #1d372d; border-bottom: 2px solid #6b8c7c; }
+
+    /* header & nav */
+    .header {
+      padding: 2.5rem 2rem 1.5rem;
+      border-bottom: 2px solid #e8e0d8;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .site-title a { border: none; font-size: 1.9rem; color: #1f3d33; letter-spacing: -0.02em; }
+    .tagline { font-size: 0.9rem; color: #5b6f64; font-weight: 300; letter-spacing: 0.4px; margin-top: 0.2rem; }
+    .nav { display: flex; gap: 2rem; font-weight: 500; }
+    .nav a { border: none; color: #2a4238; font-size: 0.95rem; }
+
+    /* hero – content first, minimal image */
+    .hero {
+      padding: 3rem 2rem 2.5rem;
+      background: #eef3ec;
+      margin: 1.5rem 1.5rem 2rem;
+      border-radius: 32px;
+      position: relative;
+    }
+    .hero h1 { font-size: clamp(2.6rem, 7vw, 4rem); }
+    .hero .lead { font-size: 1.2rem; max-width: 80%; color: #1e332b; }
+    .hero-meta { display: flex; gap: 2.5rem; flex-wrap: wrap; margin-top: 1.8rem; }
+    .hero-meta span { background: #d7e3da; padding: 0.3rem 1.2rem; border-radius: 40px; font-size: 0.9rem; }
+
+    /* grid & card – unique card design */
+    .grid-2col { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2.5rem; padding: 1rem 2rem 2rem; }
+    .card {
+      background: #fcfaf7;
+      border-radius: 28px;
+      padding: 1.8rem 1.8rem 2rem;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.02), 0 1px 4px rgba(0,0,0,0.02);
+      transition: 0.15s ease;
+      border: 1px solid #ece6df;
+    }
+    .card:hover { background: #ffffff; border-color: #cbd9ce; box-shadow: 0 12px 28px -8px rgba(60,80,70,0.08); }
+    .card h3 { margin-top: 0; }
+    .card .tag { display: inline-block; background: #dce8de; padding: 0.2rem 1rem; border-radius: 50px; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.8rem; }
+    .card .readmore { display: inline-block; margin-top: 0.5rem; font-weight: 600; }
+
+    /* section headers */
+    .section-head { padding: 0.5rem 2rem; margin-top: 2.5rem; }
+    .section-head h2 { border-left: none; padding-left: 0; border-bottom: 3px solid #cbd9ce; padding-bottom: 0.4rem; display: inline-block; }
+
+    /* featured article - single large card */
+    .featured-card {
+      background: #f3f7f2;
+      border-radius: 40px;
+      padding: 2.5rem;
+      margin: 1rem 2rem 2rem;
+      border: 1px solid #e2e9e2;
+    }
+    .featured-card h2 { margin-top: 0; border-left: none; padding-left: 0; }
+
+    /* table & checklist */
+    .checklist { background: #f4f8f5; padding: 1.5rem 2rem; border-radius: 24px; margin: 1.8rem 0; }
+    .checklist li { list-style: none; padding: 0.3rem 0; }
+    .checklist li::before { content: "✓ "; color: #3d6b52; font-weight: 700; }
+    .comp-table { width: 100%; border-collapse: collapse; background: #fbf9f6; border-radius: 20px; overflow: hidden; }
+    .comp-table th { background: #e2ece3; padding: 0.8rem; text-align: left; }
+    .comp-table td { padding: 0.8rem; border-bottom: 1px solid #e3ddd5; }
+
+    /* FAQ schema ready */
+    .faq-item { border-bottom: 1px solid #e0dbd3; padding: 1.2rem 0; }
+    .faq-item h4 { font-size: 1.1rem; font-weight: 600; }
+
+    /* sidebar? no, we keep reading flow */
+
+    footer {
+      border-top: 2px solid #e2d9d0;
+      padding: 2.5rem 2rem 1.5rem;
+      margin-top: 3rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      background: #f6f2ed;
+    }
+
+    /* unique spacing & responsive */
+    @media (max-width: 700px) {
+      body { padding: 0 0.8rem; }
+      .header { flex-direction: column; align-items: start; gap: 1rem; }
+      .nav { flex-wrap: wrap; gap: 1rem; }
+      .hero .lead { max-width: 100%; }
+      .hero-meta { gap: 0.8rem; }
+      .grid-2col { padding: 0.5rem; }
+      .featured-card { padding: 1.5rem; margin: 1rem 0.5rem; }
+    }
+
+    /* minimal images - only 3-4 */
+    .hero-img { 
+      background: #cddbd0; 
+      height: 180px; 
+      border-radius: 60px 60px 20px 20px;
+      margin: 1.2rem 0 0.5rem;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" preserveAspectRatio="none"><path d="M0,60 Q100,10 200,60 T400,60 L400,120 L0,120 Z" fill="%236b8c7c" opacity="0.12"/><rect x="30" y="40" width="20" height="20" fill="%234d705a" opacity="0.2"/><rect x="300" y="30" width="40" height="20" fill="%234d705a" opacity="0.2"/><circle cx="180" cy="50" r="18" fill="%234d705a" opacity="0.1"/></svg>');
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+    }
+    .featured-img {
+      background: #cbd9ce; height: 120px; border-radius: 30px; margin: 1rem 0; 
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 80"><rect x="20" y="20" width="40" height="40" fill="%233d6b52" opacity="0.1"/><circle cx="140" cy="40" r="30" fill="%233d6b52" opacity="0.08"/><rect x="230" y="20" width="40" height="40" fill="%233d6b52" opacity="0.1"/></svg>');
+      background-size: cover;
+    }
+    .category-img {
+      background: #d4dfd4; height: 80px; border-radius: 40px; margin: 0.8rem 0;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 40"><rect x="20" y="10" width="20" height="20" fill="%233d6b52" opacity="0.1"/><rect x="100" y="10" width="20" height="20" fill="%233d6b52" opacity="0.1"/></svg>');
+    }
+    .infographic {
+      background: #e7ede6; height: 140px; border-radius: 40px; margin: 2rem 0;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 100"><rect x="40" y="20" width="60" height="20" fill="%236b8c7c" opacity="0.15"/><rect x="140" y="40" width="80" height="20" fill="%236b8c7c" opacity="0.15"/><rect x="260" y="10" width="60" height="20" fill="%236b8c7c" opacity="0.15"/></svg>');
+      background-size: cover;
+    }
+
+    /* newsletter */
+    .newsletter {
+      background: #e5eee6; border-radius: 60px; padding: 2.5rem; margin: 2rem 2rem;
+      text-align: center;
+    }
+    .newsletter input { padding: 0.8rem 1.5rem; border: none; border-radius: 60px; width: 260px; max-width: 80%; background: white; }
+    .newsletter button { padding: 0.8rem 2rem; background: #2b4e3d; border: none; border-radius: 60px; color: white; font-weight: 600; margin-left: 0.4rem; }
+  </style>
+</head>
+<body>
+<div class="site-wrap">
+
+  <!-- header -->
+  <header class="header">
+    <div>
+      <div class="site-title"><a href="#">Sylvera Thornwick Canopy</a></div>
+      <div class="tagline">modern gardening · rooted wisdom</div>
+    </div>
+    <nav class="nav">
+       <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="terms.html">Terms Of Privacy</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+					<li><a href="cookies.html">Cookies Policy</a></li>
+    </nav>
+  </header>
+
+  <!-- HERO section (1 hero image integrated) -->
+  <section class="hero">
+    <div class="hero-img" role="img" aria-label="abstract garden landscape"></div>
+    <h1>Gardening as practice,<br> not just production</h1>
+    <p class="lead">Deep dives into soil ecology, perennial systems, and the quiet craft of growing food &amp; beauty. Written by and for the curious gardener.</p>
+    <div class="hero-meta">
+      <span>🌱 150+ articles</span>
+      <span>📖 12 in‑depth guides</span>
+      <span>🧑‍🌾 expert voices</span>
+    </div>
+  </section>
+
+  <!-- FEATURED ARTICLES -->
+  <div class="section-head"><h2>Featured long‑reads</h2></div>
+  <div class="featured-card">
+    <div class="featured-img" role="img" aria-label="featured article visual"></div>
+    <h2>The hidden life of soil: beyond NPK</h2>
+    <p>Most gardeners chase nitrogen, phosphorus, potassium — but the real engine is biology. We break down mycorrhizal networks, bacterial diversity, and why “feeding the soil” changes everything. With case studies from three market gardens.</p>
+    <a href="#" class="readmore">Read full feature →</a>
+  </div>
+
+  <!-- beginner guides & expert resources in grid -->
+  <div class="grid-2col">
+    <div class="card"><span class="tag">beginner</span><h3>Starting a no‑dig bed</h3><p>Step‑by‑step from cardboard to compost. Save your back and build fertility in year one.</p><a href="#" class="readmore">read guide</a></div>
+    <div class="card"><span class="tag">expert</span><h3>Grafting &amp; scion wood</h3><p>Preserve heirloom varieties and increase disease resistance. Detailed walkthrough with seasonal timing.</p><a href="#" class="readmore">read guide</a></div>
+  </div>
+
+  <!-- POPULAR CATEGORIES (with category image) -->
+  <div class="section-head"><h2>Explore by category</h2></div>
+  <div class="grid-2col" style="grid-template-columns: repeat(auto-fit, minmax(200px,1fr));">
+    <div><div class="category-img"></div><h4>🌿 Perennials</h4><p>9 articles</p></div>
+    <div><div class="category-img"></div><h4>🥬 Soil & compost</h4><p>14 articles</p></div>
+    <div><div class="category-img"></div><h4>🌱 Propagation</h4><p>7 articles</p></div>
+    <div><div class="category-img"></div><h4>🐝 Pollinators</h4><p>11 articles</p></div>
+  </div>
+
+  <!-- TRENDING TOPICS + LATEST ARTICLES (combined) -->
+  <div style="display: flex; flex-wrap: wrap; gap: 2rem; padding: 0 2rem;">
+    <div style="flex: 2; min-width: 260px;">
+      <h3>🔥 Trending now</h3>
+      <ul style="list-style: none; padding: 0;">
+        <li style="padding: 0.5rem 0; border-bottom: 1px solid #eee;">• 5 ways to use comfrey in the garden</li>
+        <li style="padding: 0.5rem 0; border-bottom: 1px solid #eee;">• Overwintering tender perennials (zone 6)</li>
+        <li style="padding: 0.5rem 0; border-bottom: 1px solid #eee;">• No‑till vs. low‑till: data from 4 years</li>
+      </ul>
+    </div>
+    <div style="flex: 2; min-width: 260px;">
+      <h3>📰 Latest articles</h3>
+      <ul style="list-style: none; padding: 0;">
+        <li style="padding: 0.5rem 0; border-bottom: 1px solid #eee;">• Seed starting mix recipes – tested</li>
+        <li style="padding: 0.5rem 0; border-bottom: 1px solid #eee;">• Pruning for structure, not just size</li>
+        <li style="padding: 0.5rem 0; border-bottom: 1px solid #eee;">• Building a simple worm bin</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- IN-DEPTH TUTORIALS (with infographic) -->
+  <div class="section-head"><h2>In‑depth tutorials</h2></div>
+  <div style="padding: 0 2rem;">
+    <div class="infographic" role="img" aria-label="infographic abstract"></div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 2rem;">
+      <div><h4>🌻 Seed saving 101</h4><p>From isolation to storage – preserve your open‑pollinated varieties.</p><a href="#">read tutorial</a></div>
+      <div><h4>🌳 Grafting workshop</h4><p>Bench grafting, whip‑and‑tongue, and aftercare. Full photo‑guide.</p><a href="#">read tutorial</a></div>
+      <div><h4>🧪 Soil testing at home</h4><p>DIY methods for texture, pH, and biological activity.</p><a href="#">read tutorial</a></div>
+    </div>
+  </div>
+
+  <!-- RESOURCE HUB + CHECKLIST example -->
+  <div class="section-head"><h2>Resource hub</h2></div>
+  <div style="padding: 0 2rem 1rem;">
+    <div class="checklist">
+      <h4>📋 Spring garden checklist</h4>
+      <ul>
+        <li>Clean and sharpen tools</li>
+        <li>Order seed potatoes & onion sets</li>
+        <li>Test soil pH and adjust</li>
+        <li>Start cool‑season greens indoors</li>
+        <li>Set up drip irrigation</li>
+      </ul>
+    </div>
+    <div style="overflow-x: auto;">
+      <table class="comp-table">
+        <tr><th>Compost method</th><th>Time</th><th>Effort</th><th>Best for</th></tr>
+        <tr><td>Hot composting</td><td>3‑6 months</td><td>High</td><td>Large volumes</td></tr>
+        <tr><td>Vermicomposting</td><td>4‑6 months</td><td>Low</td><td>Kitchen scraps</td></tr>
+        <tr><td>Bokashi</td><td>2‑4 weeks</td><td>Medium</td><td>Indoor / apartment</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- FAQ SECTION -->
+  <div class="section-head"><h2>Frequently asked questions</h2></div>
+  <div style="padding: 0 2rem 2rem;">
+    <div class="faq-item"><h4>When should I start seeds indoors?</h4><p>Generally 6‑8 weeks before last frost. Check your local extension office for exact dates.</p></div>
+    <div class="faq-item"><h4>How do I improve clay soil?</h4><p>Add organic matter (compost, aged manure) and use gypsum if needed. Avoid tilling when wet.</p></div>
+    <div class="faq-item"><h4>What’s the best mulch?</h4><p>Straw, wood chips, or leaf mold – each has pros. We cover them in our mulch guide.</p></div>
+  </div>
+
+  <!-- NEWSLETTER -->
+  <div class="newsletter">
+    <h3 style="font-family: 'Merriweather', serif;">Weekly letter from the garden</h3>
+    <p style="max-width: 600px; margin: 0.5rem auto 1.5rem;">Practical tips, seasonal wisdom, and one deep read every Sunday.</p>
+    <form><input type="email" placeholder="your email"><button type="button">Subscribe</button></form>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>© 2026 Canopy &amp; Compass · crafted with care</div>
+    <div style="display: flex; gap: 1.8rem;">
+      <a href="#">about</a>
+      <a href="#">contact</a>
+      <a href="#">privacy</a>
+    </div>
+  </footer>
+
+  <!-- hidden schema / FAQ structured data (demo) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type":"Question","name":"When should I start seeds indoors?","acceptedAnswer":{"@type":"Answer","text":"Generally 6-8 weeks before last frost. Check your local extension office for exact dates."}},
+      {"@type":"Question","name":"How do I improve clay soil?","acceptedAnswer":{"@type":"Answer","text":"Add organic matter (compost, aged manure) and use gypsum if needed. Avoid tilling when wet."}},
+      {"@type":"Question","name":"What’s the best mulch?","acceptedAnswer":{"@type":"Answer","text":"Straw, wood chips, or leaf mold – each has pros. We cover them in our mulch guide."}}
+    ]
+  }
+  </script>
+</div>
+<!-- end site-wrap -->
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Canopy & Compass · Contact</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #f7f3ed;
+      color: #1f2e2a;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.7;
+      padding: 0 1.5rem;
+    }
+    .site-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: #fffcf9;
+      box-shadow: 0 0 40px rgba(0,0,0,0.02);
+    }
+    h1, h2, h3, h4, .site-title {
+      font-family: 'Merriweather', Georgia, serif;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+    h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); margin-bottom: 0.6rem; }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 2.2rem 0 1rem; border-left: 6px solid #6b8c7c; padding-left: 1.2rem; }
+    h3 { font-size: 1.4rem; margin: 1.8rem 0 0.8rem; font-weight: 600; }
+    p { margin-bottom: 1.2rem; font-weight: 350; max-width: 70ch; }
+    a { color: #3b5e4e; text-decoration: none; border-bottom: 1px dotted #c0cfc4; transition: 0.2s; }
+    a:hover { color: #1d372d; border-bottom: 2px solid #6b8c7c; }
+
+    /* header & nav */
+    .header {
+      padding: 2.5rem 2rem 1.5rem;
+      border-bottom: 2px solid #e8e0d8;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .site-title a { border: none; font-size: 1.9rem; color: #1f3d33; letter-spacing: -0.02em; }
+    .tagline { font-size: 0.9rem; color: #5b6f64; font-weight: 300; letter-spacing: 0.4px; margin-top: 0.2rem; }
+    .nav { display: flex; gap: 2rem; font-weight: 500; flex-wrap: wrap; }
+    .nav a { border: none; color: #2a4238; font-size: 0.95rem; }
+
+    /* contact hero */
+    .contact-hero {
+      padding: 2.5rem 2rem 2rem;
+      background: #eef3ec;
+      margin: 1.5rem 1.5rem 2rem;
+      border-radius: 32px;
+    }
+    .contact-hero h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); margin-bottom: 0.2rem; }
+    .contact-hero .lead { font-size: 1.1rem; max-width: 70%; color: #1e332b; }
+
+    /* contact grid */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      padding: 1rem 2rem 2.5rem;
+    }
+    @media (max-width: 760px) {
+      .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    }
+
+    /* form */
+    .form-card {
+      background: #fcfaf7;
+      border-radius: 28px;
+      padding: 2rem 2rem 2.2rem;
+      border: 1px solid #ece6df;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.02);
+    }
+    .form-card h3 { margin-top: 0; }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.2rem; color: #2f4a3d; }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border-radius: 60px;
+      border: 1px solid #d6d9cf;
+      background: white;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      transition: 0.2s;
+    }
+    .form-group textarea { border-radius: 24px; min-height: 120px; resize: vertical; }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+      outline: 2px solid #6b8c7c;
+      border-color: transparent;
+    }
+    .btn-submit {
+      background: #2b4e3d;
+      border: none;
+      padding: 0.8rem 2.5rem;
+      border-radius: 60px;
+      color: white;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+    .btn-submit:hover { background: #1d3a2d; transform: scale(0.98); }
+
+    /* contact info cards */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.8rem;
+    }
+    .info-card {
+      background: #fbf9f6;
+      border-radius: 24px;
+      padding: 1.5rem 1.8rem;
+      border: 1px solid #ece6df;
+    }
+    .info-card h4 { font-size: 1.1rem; margin-bottom: 0.4rem; }
+    .info-card p { margin-bottom: 0.2rem; max-width: 100%; }
+    .info-card .icon { font-size: 1.8rem; margin-right: 0.5rem; }
+
+    .social-links { display: flex; gap: 1.2rem; flex-wrap: wrap; margin-top: 0.8rem; }
+    .social-links a { border: none; background: #e2ece3; padding: 0.2rem 1.2rem; border-radius: 40px; font-size: 0.9rem; }
+
+    /* map placeholder */
+    .map-placeholder {
+      background: #d4dfd4;
+      border-radius: 28px;
+      height: 160px;
+      margin: 1rem 0 0.5rem;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" preserveAspectRatio="none"><path d="M0,60 Q100,10 200,60 T400,60 L400,120 L0,120 Z" fill="%236b8c7c" opacity="0.12"/><rect x="30" y="40" width="20" height="20" fill="%234d705a" opacity="0.2"/><rect x="300" y="30" width="40" height="20" fill="%234d705a" opacity="0.2"/><circle cx="180" cy="50" r="18" fill="%234d705a" opacity="0.1"/></svg>');
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* footer */
+    footer {
+      border-top: 2px solid #e2d9d0;
+      padding: 2.5rem 2rem 1.5rem;
+      margin-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      background: #f6f2ed;
+    }
+    @media (max-width: 700px) {
+      body { padding: 0 0.8rem; }
+      .header { flex-direction: column; align-items: start; gap: 1rem; }
+      .nav { gap: 1rem; }
+      .contact-hero .lead { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+<div class="site-wrap">
+
+  <!-- header -->
+  <header class="header">
+    <div>
+      <div class="site-title"><a href="index.html">Sylvera Thornwick Canopy</a></div>
+      <div class="tagline">modern gardening · rooted wisdom</div>
+    </div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" style="border-bottom: 2px solid #6b8c7c;">Contact</a>
+      <a href="terms.html">Terms Of Privacy</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="cookies.html">Cookies Policy</a>
+    </nav>
+  </header>
+
+  <!-- contact hero -->
+  <section class="contact-hero">
+    <h1>Let’s grow together</h1>
+    <p class="lead">Have a question about a specific technique? Want to collaborate or share your garden story? Reach out — we reply within 2–3 days.</p>
+    <div style="display: flex; gap: 1.2rem; flex-wrap: wrap; margin-top: 0.8rem;">
+      <span style="background: #d7e3da; padding: 0.2rem 1.2rem; border-radius: 40px;">📬 hello@canopycompass.com</span>
+      <span style="background: #d7e3da; padding: 0.2rem 1.2rem; border-radius: 40px;">📞 +1 (800) 555‑0199</span>
+    </div>
+  </section>
+
+  <!-- contact grid: form + info -->
+  <div class="contact-grid">
+    <!-- left: form -->
+    <div class="form-card">
+      <h3>Send a message</h3>
+      <p style="font-size: 0.95rem; margin-bottom: 1.2rem;">We’d love to hear from you — whether it’s a question, a story, or a suggestion.</p>
+      <form id="contactForm" onsubmit="event.preventDefault(); alert('Thank you! Your message has been sent (demo).');">
+        <div class="form-group">
+          <label for="name">Full name</label>
+          <input type="text" id="name" placeholder="e.g. Robin Goodfellow" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email address</label>
+          <input type="email" id="email" placeholder="you@example.com" required>
+        </div>
+        <div class="form-group">
+          <label for="subject">Subject</label>
+          <select id="subject">
+            <option>General inquiry</option>
+            <option>Gardening question</option>
+            <option>Collaboration / press</option>
+            <option>Workshop & events</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" placeholder="Tell us what’s on your mind …" required></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Send message →</button>
+      </form>
+      <p style="font-size: 0.8rem; margin-top: 0.8rem; color: #5b6f64;">We respect your privacy. Your data is never shared.</p>
+    </div>
+
+    <!-- right: info cards + map -->
+    <div class="info-grid">
+      <div class="info-card">
+        <h4><span class="icon">📍</span> Visit our garden</h4>
+        <p>123 Green Lane,<br>Eden Valley, EV 5G7</p>
+        <p style="font-size: 0.9rem; color: #3b5e4e;">Open by appointment — we love showing visitors around.</p>
+        <div class="map-placeholder" role="img" aria-label="map abstract"></div>
+      </div>
+
+      <div class="info-card">
+        <h4><span class="icon">📮</span> Direct mail</h4>
+        <p><strong>Canopy & Compass</strong><br>PO Box 402, Eden Valley, EV 5G7</p>
+        <p>📧 <a href="mailto:hello@canopycompass.com">hello@canopycompass.com</a><br>📞 +1 (800) 555‑0199</p>
+      </div>
+
+      <div class="info-card">
+        <h4><span class="icon">🌱</span> Connect online</h4>
+        <p>We share daily tips, seasonal photos, and behind‑the‑scenes from the garden.</p>
+        <div class="social-links">
+          <a href="#">Instagram</a>
+          <a href="#">YouTube</a>
+          <a href="#">Substack</a>
+          <a href="#">Pinterest</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ / additional contact info (optional) -->
+  <div style="padding: 0 2rem 2rem;">
+    <h2 style="border-left: 6px solid #6b8c7c; padding-left: 1.2rem; margin-top: 0.5rem;">Before you write</h2>
+    <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; background: #f4f8f5; border-radius: 32px; padding: 1.8rem 2rem;">
+      <div style="flex:1; min-width: 200px;">
+        <h4>📖 FAQ</h4>
+        <p style="margin-bottom: 0.2rem;"><strong>Shipping?</strong> We don’t sell physical products — we’re an educational platform.</p>
+        <p style="margin-bottom: 0.2rem;"><strong>Workshops?</strong> We host online and in‑person events. See our <a href="#">events page</a>.</p>
+      </div>
+      <div style="flex:1; min-width: 200px;">
+        <h4>📬 Response time</h4>
+        <p>We aim to reply within 48 hours. For urgent matters, please call during business hours (EST).</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <footer>
+    <div>© 2026 Canopy &amp; Compass · crafted with care</div>
+    <div style="display: flex; gap: 1.8rem; flex-wrap: wrap;">
+      <a href="about.html">about</a>
+      <a href="contact.html">contact</a>
+      <a href="privacy.html">privacy</a>
+    </div>
+  </footer>
+
+</div>
+<!-- end site-wrap -->
+</body>
+</html>

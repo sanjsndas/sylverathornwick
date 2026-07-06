@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms of Service · Canopy & Compass</title>
+  <!-- Fonts & minimal icons (self-hosted feel) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #f7f3ed;
+      color: #1f2e2a;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.7;
+      padding: 0 1.5rem;
+    }
+    .site-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: #fffcf9;
+      box-shadow: 0 0 40px rgba(0,0,0,0.02);
+    }
+    h1, h2, h3, h4, .site-title {
+      font-family: 'Merriweather', Georgia, serif;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+    h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); margin-bottom: 0.6rem; }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 2.2rem 0 1rem; border-left: 6px solid #6b8c7c; padding-left: 1.2rem; }
+    h3 { font-size: 1.4rem; margin: 1.8rem 0 0.8rem; font-weight: 600; }
+    p { margin-bottom: 1.2rem; font-weight: 350; max-width: 70ch; }
+    a { color: #3b5e4e; text-decoration: none; border-bottom: 1px dotted #c0cfc4; transition: 0.2s; }
+    a:hover { color: #1d372d; border-bottom: 2px solid #6b8c7c; }
+
+    /* header & nav (matching home) */
+    .header {
+      padding: 2.5rem 2rem 1.5rem;
+      border-bottom: 2px solid #e8e0d8;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .site-title a { border: none; font-size: 1.9rem; color: #1f3d33; letter-spacing: -0.02em; }
+    .tagline { font-size: 0.9rem; color: #5b6f64; font-weight: 300; letter-spacing: 0.4px; margin-top: 0.2rem; }
+    .nav { display: flex; gap: 2rem; font-weight: 500; flex-wrap: wrap; }
+    .nav a { border: none; color: #2a4238; font-size: 0.95rem; }
+
+    /* terms hero */
+    .terms-hero {
+      padding: 2.5rem 2rem;
+      background: #eef3ec;
+      margin: 1.5rem 1.5rem 2rem;
+      border-radius: 32px;
+    }
+    .terms-hero h1 { font-size: clamp(2.4rem, 6vw, 3.8rem); }
+    .terms-hero .lead { font-size: 1.2rem; max-width: 80%; color: #1e332b; }
+
+    /* cards */
+    .grid-2col { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; padding: 1rem 2rem 2rem; }
+    .card {
+      background: #fcfaf7;
+      border-radius: 28px;
+      padding: 1.8rem 1.8rem 2rem;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.02), 0 1px 4px rgba(0,0,0,0.02);
+      border: 1px solid #ece6df;
+      transition: 0.15s ease;
+    }
+    .card:hover { background: #ffffff; border-color: #cbd9ce; box-shadow: 0 12px 28px -8px rgba(60,80,70,0.08); }
+    .card h3 { margin-top: 0; }
+
+    .section-head { padding: 0.5rem 2rem; margin-top: 2rem; }
+    .section-head h2 { border-left: none; padding-left: 0; border-bottom: 3px solid #cbd9ce; padding-bottom: 0.4rem; display: inline-block; }
+
+    .terms-content {
+      padding: 0 2rem 2rem;
+    }
+    .terms-content p {
+      max-width: 80ch;
+    }
+    .terms-content ul {
+      margin: 0.5rem 0 1.5rem 1.8rem;
+    }
+    .terms-content li {
+      margin-bottom: 0.5rem;
+    }
+    .highlight-box {
+      background: #f4f8f5;
+      border-radius: 28px;
+      padding: 1.8rem 2rem;
+      margin: 2rem 0;
+      border-left: 6px solid #6b8c7c;
+    }
+    .terms-content .stat-badge {
+      display: inline-block;
+      background: #dce8de;
+      padding: 0.2rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #1e3d30;
+    }
+
+    footer {
+      border-top: 2px solid #e2d9d0;
+      padding: 2.5rem 2rem 1.5rem;
+      margin-top: 3rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      background: #f6f2ed;
+    }
+
+    @media (max-width: 700px) {
+      body { padding: 0 0.8rem; }
+      .header { flex-direction: column; align-items: start; gap: 1rem; }
+      .nav { gap: 1rem; }
+      .terms-hero .lead { max-width: 100%; }
+      .grid-2col { padding: 0.5rem; }
+      .terms-content { padding: 0 1rem 2rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="site-wrap">
+
+  <!-- header (identical to home) -->
+  <header class="header">
+    <div>
+      <div class="site-title"><a href="index.html">Sylvera Thornwick Canopy</a></div>
+      <div class="tagline">modern gardening · rooted wisdom</div>
+    </div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="terms.html" style="border-bottom: 2px solid #6b8c7c;">Terms</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="cookies.html">Cookies Policy</a>
+    </nav>
+  </header>
+
+  <!-- TERMS HERO -->
+  <section class="terms-hero">
+    <div style="background: #cddbd0; height: 80px; border-radius: 40px; margin-bottom: 1.5rem; background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 80" preserveAspectRatio="none"><path d="M0,40 Q100,10 200,40 T400,40 L400,80 L0,80 Z" fill="%236b8c7c" opacity="0.12"/><rect x="40" y="20" width="24" height="24" fill="%234d705a" opacity="0.15"/><rect x="320" y="18" width="40" height="20" fill="%234d705a" opacity="0.15"/><circle cx="200" cy="30" r="22" fill="%234d705a" opacity="0.08"/></svg>'); background-size: cover; background-position: center;" role="img" aria-label="abstract legal landscape"></div>
+    <h1>Terms of Service</h1>
+    <p class="lead">Clear, fair, and rooted in respect — our terms for using Canopy & Compass.</p>
+    <div style="display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 1.8rem;">
+      <span class="stat-badge">📅 last updated: July 2026</span>
+      <span class="stat-badge">⚖️ governed by good faith</span>
+    </div>
+  </section>
+
+  <!-- TERMS CONTENT -->
+  <div class="terms-content">
+
+    <h2>1. Acceptance of terms</h2>
+    <p>By accessing or using Canopy & Compass (the “Site”), you agree to be bound by these Terms of Service and our Privacy Policy. If you do not agree, please discontinue use immediately. We reserve the right to update these terms at any time; changes will be posted here.</p>
+
+    <div class="highlight-box">
+      <p><strong>🌱 Quick summary:</strong> We’re here to share gardening wisdom freely. We ask that you use the Site respectfully, don’t republish our content without credit, and understand that all information is provided for educational purposes — not as professional advice.</p>
+    </div>
+
+    <h2>2. Intellectual property</h2>
+    <p>All content on this Site — including articles, illustrations, photographs, and design — is the property of Canopy & Compass or its contributors and is protected by copyright. You may share excerpts for personal, non‑commercial use, provided you give clear attribution and link back to the original.</p>
+    <ul>
+      <li><strong>Personal use:</strong> You may print, save, or share articles for your own gardening practice.</li>
+      <li><strong>Commercial use:</strong> Republication, resale, or any commercial exploitation requires explicit written permission.</li>
+      <li><strong>Derivative works:</strong> Adapting our content for other platforms is permitted only with prior consent.</li>
+    </ul>
+
+    <h2>3. User contributions</h2>
+    <p>We welcome comments, questions, and community insights. By submitting content (e.g., comments, photos, or gardening stories), you grant us a non‑exclusive, royalty‑free license to use, modify, and display that content in connection with the Site. You retain ownership of your contributions.</p>
+    <ul>
+      <li>You are responsible for the accuracy and legality of your submissions.</li>
+      <li>We reserve the right to remove any content that is abusive, off‑topic, or violates these terms.</li>
+    </ul>
+
+    <h2>4. Disclaimer of warranties</h2>
+    <p>The information on this Site is provided for general educational and inspirational purposes only. While we strive to be accurate, gardening is influenced by countless variables — climate, soil, and local conditions. We make no guarantees about the results you’ll achieve.</p>
+    <ul>
+      <li>All content is offered “as is” without warranties of any kind.</li>
+      <li>We are not liable for any loss, damage, or injury arising from the use of our information.</li>
+      <li>Always consult local experts and conduct your own research before making significant gardening decisions.</li>
+    </ul>
+
+    <h2>5. External links</h2>
+    <p>Our Site may link to third‑party websites for your convenience. We do not endorse or control these sites and are not responsible for their content, privacy practices, or availability. Proceed with your own discretion.</p>
+
+    <h2>6. Privacy & data</h2>
+    <p>Your privacy matters to us. Our <a href="privacy.html">Privacy Policy</a> and <a href="cookies.html">Cookies Policy</a> explain how we collect, use, and protect your data. By using the Site, you consent to our data practices as described.</p>
+
+    <h2>7. Limitation of liability</h2>
+    <p>To the fullest extent permitted by law, Canopy & Compass and its contributors shall not be liable for any indirect, incidental, or consequential damages arising from your use of the Site. This includes, but is not limited to, loss of data, loss of profits, or personal injury.</p>
+
+    <h2>8. Governing law</h2>
+    <p>These Terms shall be governed by and construed in accordance with the laws of the Pacific Northwest region, without regard to conflict of law principles. Any disputes shall be resolved through friendly consultation first, and if necessary, in the courts of our local jurisdiction.</p>
+
+    <div class="highlight-box" style="background: #eef3ec;">
+      <p style="margin-bottom: 0.5rem;"><strong>📬 Questions?</strong> We’re here to help. If you have any concerns about these terms, please <a href="contact.html">reach out to us</a> — we’ll do our best to clarify.</p>
+      <p style="margin-bottom: 0;">— The Canopy & Compass team</p>
+    </div>
+
+    <!-- last updated & version -->
+    <p style="color: #5b6f64; font-size: 0.9rem; border-top: 1px solid #e0d9d0; padding-top: 1.5rem; margin-top: 2rem;">Version 2.3 · effective July 2, 2026</p>
+  </div>
+
+  <!-- NEWSLETTER (consistent with home) -->
+  <div class="newsletter" style="background: #e5eee6; border-radius: 60px; padding: 2.5rem; margin: 2rem 2rem; text-align: center;">
+    <h3 style="font-family: 'Merriweather', serif;">Weekly letter from the garden</h3>
+    <p style="max-width: 600px; margin: 0.5rem auto 1.5rem;">Practical tips, seasonal wisdom, and one deep read every Sunday.</p>
+    <form><input type="email" placeholder="your email" style="padding: 0.8rem 1.5rem; border: none; border-radius: 60px; width: 260px; max-width: 80%; background: white;"><button type="button" style="padding: 0.8rem 2rem; background: #2b4e3d; border: none; border-radius: 60px; color: white; font-weight: 600; margin-left: 0.4rem;">Subscribe</button></form>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>© 2026 Canopy &amp; Compass · crafted with care</div>
+    <div style="display: flex; gap: 1.8rem;">
+      <a href="about.html">about</a>
+      <a href="contact.html">contact</a>
+      <a href="privacy.html">privacy</a>
+      <a href="terms.html">terms</a>
+    </div>
+  </footer>
+
+</div>
+<!-- end site-wrap -->
+</body>
+</html>

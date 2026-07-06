@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About · Canopy & Compass</title>
+  <!-- Fonts & minimal icons (self-hosted feel) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #f7f3ed;
+      color: #1f2e2a;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.7;
+      padding: 0 1.5rem;
+    }
+    .site-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: #fffcf9;
+      box-shadow: 0 0 40px rgba(0,0,0,0.02);
+    }
+    h1, h2, h3, h4, .site-title {
+      font-family: 'Merriweather', Georgia, serif;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+    h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); margin-bottom: 0.6rem; }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 2.2rem 0 1rem; border-left: 6px solid #6b8c7c; padding-left: 1.2rem; }
+    h3 { font-size: 1.4rem; margin: 1.8rem 0 0.8rem; font-weight: 600; }
+    p { margin-bottom: 1.2rem; font-weight: 350; max-width: 70ch; }
+    a { color: #3b5e4e; text-decoration: none; border-bottom: 1px dotted #c0cfc4; transition: 0.2s; }
+    a:hover { color: #1d372d; border-bottom: 2px solid #6b8c7c; }
+
+    /* header & nav (matching home) */
+    .header {
+      padding: 2.5rem 2rem 1.5rem;
+      border-bottom: 2px solid #e8e0d8;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .site-title a { border: none; font-size: 1.9rem; color: #1f3d33; letter-spacing: -0.02em; }
+    .tagline { font-size: 0.9rem; color: #5b6f64; font-weight: 300; letter-spacing: 0.4px; margin-top: 0.2rem; }
+    .nav { display: flex; gap: 2rem; font-weight: 500; flex-wrap: wrap; }
+    .nav a { border: none; color: #2a4238; font-size: 0.95rem; }
+
+    /* about hero */
+    .about-hero {
+      padding: 2.5rem 2rem;
+      background: #eef3ec;
+      margin: 1.5rem 1.5rem 2rem;
+      border-radius: 32px;
+    }
+    .about-hero h1 { font-size: clamp(2.4rem, 6vw, 3.8rem); }
+    .about-hero .lead { font-size: 1.2rem; max-width: 80%; color: #1e332b; }
+
+    /* cards */
+    .grid-2col { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; padding: 1rem 2rem 2rem; }
+    .card {
+      background: #fcfaf7;
+      border-radius: 28px;
+      padding: 1.8rem 1.8rem 2rem;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.02), 0 1px 4px rgba(0,0,0,0.02);
+      border: 1px solid #ece6df;
+      transition: 0.15s ease;
+    }
+    .card:hover { background: #ffffff; border-color: #cbd9ce; box-shadow: 0 12px 28px -8px rgba(60,80,70,0.08); }
+    .card h3 { margin-top: 0; }
+
+    .section-head { padding: 0.5rem 2rem; margin-top: 2rem; }
+    .section-head h2 { border-left: none; padding-left: 0; border-bottom: 3px solid #cbd9ce; padding-bottom: 0.4rem; display: inline-block; }
+
+    .featured-img, .about-img {
+      background: #cddbd0; 
+      height: 140px; 
+      border-radius: 40px;
+      margin: 1.2rem 0 1rem;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" preserveAspectRatio="none"><path d="M0,60 Q100,10 200,60 T400,60 L400,120 L0,120 Z" fill="%236b8c7c" opacity="0.12"/><rect x="30" y="40" width="20" height="20" fill="%234d705a" opacity="0.2"/><rect x="300" y="30" width="40" height="20" fill="%234d705a" opacity="0.2"/><circle cx="180" cy="50" r="18" fill="%234d705a" opacity="0.1"/></svg>');
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+    }
+    .team-img {
+      background: #d4dfd4; height: 80px; border-radius: 40px; margin: 0.8rem 0;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 40"><circle cx="40" cy="20" r="12" fill="%233d6b52" opacity="0.12"/><circle cx="120" cy="20" r="12" fill="%233d6b52" opacity="0.12"/><circle cx="200" cy="20" r="12" fill="%233d6b52" opacity="0.12"/></svg>');
+      background-size: cover;
+    }
+    .stat-badge {
+      display: inline-block;
+      background: #dce8de;
+      padding: 0.2rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #1e3d30;
+    }
+
+    footer {
+      border-top: 2px solid #e2d9d0;
+      padding: 2.5rem 2rem 1.5rem;
+      margin-top: 3rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      background: #f6f2ed;
+    }
+
+    @media (max-width: 700px) {
+      body { padding: 0 0.8rem; }
+      .header { flex-direction: column; align-items: start; gap: 1rem; }
+      .nav { gap: 1rem; }
+      .about-hero .lead { max-width: 100%; }
+      .grid-2col { padding: 0.5rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="site-wrap">
+
+  <!-- header (identical to home) -->
+  <header class="header">
+    <div>
+      <div class="site-title"><a href="index.html">Sylvera Thornwick Canopy</a></div>
+      <div class="tagline">modern gardening · rooted wisdom</div>
+    </div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="about.html" style="border-bottom: 2px solid #6b8c7c;">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="terms.html">Terms Of Privacy</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="cookies.html">Cookies Policy</a>
+    </nav>
+  </header>
+
+  <!-- ABOUT HERO -->
+  <section class="about-hero">
+    <div class="about-img" role="img" aria-label="abstract garden landscape"></div>
+    <h1>Rooted in curiosity,<br> growing with care</h1>
+    <p class="lead">Canopy & Compass is a quiet corner of the internet for gardeners who want more than quick tips — we dig into the why, the how, and the wonder of growing.</p>
+    <div style="display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 1.8rem;">
+      <span class="stat-badge">🌱 since 2018</span>
+      <span class="stat-badge">📚 200+ guides</span>
+      <span class="stat-badge">🌍 readers in 40+ countries</span>
+    </div>
+  </section>
+
+  <!-- OUR STORY -->
+  <div style="padding: 0 2rem 1rem;">
+    <h2>Our story</h2>
+    <p style="max-width: 75ch;">What started as a shared notebook between two friends has grown into a living archive of practical wisdom, ecological insight, and quiet beauty. We believe gardening is not about control — it’s about participation. Every article, tutorial, and sketch we share comes from direct experience, trial, and the joy of watching things grow.</p>
+    <p style="max-width: 75ch;">We work from a small market garden in the Pacific Northwest, but our collaborators and readers span from balconies in Berlin to homesteads in Tasmania. Whether you’re a first-time planter or a seasoned grower, you’ll find something here to nourish your practice.</p>
+  </div>
+
+  <!-- MEET THE TEAM (grid) -->
+  <div class="section-head"><h2>Meet the team</h2></div>
+  <div class="grid-2col" style="grid-template-columns: repeat(auto-fit, minmax(240px,1fr));">
+    <div class="card">
+      <div class="team-img"></div>
+      <h3>Sylvera Thornwick</h3>
+      <p style="font-size:0.9rem; color:#3d5a4a;">✧ founder & lead writer</p>
+      <p>With a background in agroecology and a lifelong love for heirloom vegetables, Sylvera translates complex soil science into stories that stick.</p>
+    </div>
+    <div class="card">
+      <div class="team-img"></div>
+      <h3>Marlow Finch</h3>
+      <p style="font-size:0.9rem; color:#3d5a4a;">✧ editor & grower</p>
+      <p>Marlow brings 15 years of nursery experience and a sharp eye for detail. They’re the reason our propagation guides actually work.</p>
+    </div>
+    <div class="card">
+      <div class="team-img"></div>
+      <h3>Dr. Ivy Chen</h3>
+      <p style="font-size:0.9rem; color:#3d5a4a;">✧ soil ecologist</p>
+      <p>Ivy is our resident microbiome nerd. Her research on mycorrhizal networks and carbon cycling informs our deepest dives into soil health.</p>
+    </div>
+  </div>
+
+  <!-- WHAT WE BELIEVE + values -->
+  <div class="section-head"><h2>What we believe</h2></div>
+  <div style="display: flex; flex-wrap: wrap; gap: 2.5rem; padding: 0.5rem 2rem 2rem;">
+    <div style="flex: 1; min-width: 220px;">
+      <h4>🌿 Observation over routine</h4>
+      <p>Every garden is different. We encourage you to watch, adapt, and trust your own eyes.</p>
+    </div>
+    <div style="flex: 1; min-width: 220px;">
+      <h4>🔄 Resilience & diversity</h4>
+      <p>Polycultures, perennial systems, and local adaptation are at the heart of our approach.</p>
+    </div>
+    <div style="flex: 1; min-width: 220px;">
+      <h4>📝 Generous knowledge</h4>
+      <p>We believe in sharing freely — no paywalls, no fluff, just honest, well-researched content.</p>
+    </div>
+  </div>
+
+  <!-- MILESTONES / TIMELINE (simple visual) -->
+  <div class="section-head"><h2>Our journey</h2></div>
+  <div style="padding: 0 2rem 2rem;">
+    <div style="display: flex; flex-wrap: wrap; gap: 1.8rem; background: #f4f8f5; border-radius: 40px; padding: 1.8rem 2rem;">
+      <div style="flex:1; min-width:140px;"><span style="display:block; font-size:2rem; font-weight:300; color:#3d6b52;">2018</span> First blog post: “Why we compost”</div>
+      <div style="flex:1; min-width:140px;"><span style="display:block; font-size:2rem; font-weight:300; color:#3d6b52;">2020</span> 100th article · launched community Q&A</div>
+      <div style="flex:1; min-width:140px;"><span style="display:block; font-size:2rem; font-weight:300; color:#3d6b52;">2023</span> Soil health series · 10k+ readers</div>
+      <div style="flex:1; min-width:140px;"><span style="display:block; font-size:2rem; font-weight:300; color:#3d6b52;">2026</span> Growing · always growing</div>
+    </div>
+  </div>
+
+  <!-- TESTIMONIAL / READER VOICES (optional) -->
+  <div style="padding: 0 2rem 1rem;">
+    <h2>From our readers</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 2rem; margin: 1rem 0;">
+      <div style="background: #faf8f5; border-radius: 28px; padding: 1.5rem; border:1px solid #eae3db;">
+        <p style="font-style:italic;">“This is the only gardening site that doesn’t make me feel dumb. The science is deep, but the writing is warm.”</p>
+        <p style="font-weight:600; margin-top:0.3rem;">— Clara, zone 5b</p>
+      </div>
+      <div style="background: #faf8f5; border-radius: 28px; padding: 1.5rem; border:1px solid #eae3db;">
+        <p style="font-style:italic;">“I’ve been growing for 30 years and I still learn something new here every week. The graft tutorial was a game-changer.”</p>
+        <p style="font-weight:600; margin-top:0.3rem;">— Tom, market gardener</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEWSLETTER (same as home, consistent) -->
+  <div class="newsletter" style="background: #e5eee6; border-radius: 60px; padding: 2.5rem; margin: 2rem 2rem; text-align: center;">
+    <h3 style="font-family: 'Merriweather', serif;">Weekly letter from the garden</h3>
+    <p style="max-width: 600px; margin: 0.5rem auto 1.5rem;">Practical tips, seasonal wisdom, and one deep read every Sunday.</p>
+    <form><input type="email" placeholder="your email" style="padding: 0.8rem 1.5rem; border: none; border-radius: 60px; width: 260px; max-width: 80%; background: white;"><button type="button" style="padding: 0.8rem 2rem; background: #2b4e3d; border: none; border-radius: 60px; color: white; font-weight: 600; margin-left: 0.4rem;">Subscribe</button></form>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>© 2026 Canopy &amp; Compass · crafted with care</div>
+    <div style="display: flex; gap: 1.8rem;">
+      <a href="about.html">about</a>
+      <a href="contact.html">contact</a>
+      <a href="privacy.html">privacy</a>
+    </div>
+  </footer>
+
+</div>
+<!-- end site-wrap -->
+</body>
+</html>
